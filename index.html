@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polícia Militar do Espírito Santo - Inscrições 2025</title>
+  <!-- Favicon (opcional) -->
+  <link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/0/01/Bras%C3%A3o_do_Esp%C3%ADrito_Santo.svg" type="image/svg+xml">
+  <style>
+    /* Reset básico */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(to bottom right, #0a2342, #102a49);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(6px);
+      border-radius: 15px;
+      padding: 30px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+
+    .container img {
+      width: 80px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      color: #ffd700;
+      font-size: 24px;
+      margin-bottom: 5px;
+    }
+
+    h2 {
+      font-size: 16px;
+      color: #eee;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      text-align: left;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      margin-top: 5px;
+    }
+
+    button {
+      background: #ffd700;
+      color: #0a2342;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      padding: 12px;
+      width: 100%;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #ffcc00;
+    }
+
+    .msg {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    /* Responsivo */
+    @media(max-width: 520px){
+      .container { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/01/Bras%C3%A3o_do_Esp%C3%ADrito_Santo.svg" alt="Brasão do ES">
+    <h1>Polícia Militar do Espírito Santo</h1>
+    <h2>Inscrições para Soldado Combatente 2025</h2>
+
+    <form id="formInscricao">
+      <label>Nome Completo</label>
+      <input type="text" id="nome" required placeholder="Digite seu nome completo">
+
+      <label>CPF</label>
+      <input type="text" id="cpf" required placeholder="000.000.000-00">
+
+      <label>Email</label>
+      <input type="email" id="email" required placeholder="exemplo@email.com">
+
+      <label>Telefone</label>
+      <input type="text" id="telefone" required placeholder="(27) 99999-9999">
+
+      <label>Data de Nascimento</label>
+      <input type="date" id="dataNasc" required>
+
+      <label>Sexo</label>
+      <select id="sexo" required>
+        <option value="">Selecione</option>
+        <option>Masculino</option>
+        <option>Feminino</option>
+      </select>
+
+      <label>Cidade</label>
+      <input type="text" id="cidade" required placeholder="Sua cidade">
+
+      <label>Escolaridade</label>
+      <select id="escolaridade" required>
+        <option value="">Selecione</option>
+        <option>Ensino Médio Completo</option>
+        <option>Ensino Superior Incompleto</option>
+        <option>Ensino Superior Completo</option>
+      </select>
+
+      <button type="submit">Enviar Inscrição</button>
+    </form>
+
+    <p class="msg" id="msg"></p>
+  </div>
+
+  <script>
+    const form = document.getElementById("formInscricao");
+    const msg = document.getElementById("msg");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const webhookURL = "https://discord.com/api/webhooks/1434170623344771144/iqtLlqfKdhEU6m5Lhme424duNbBGU1LmpndVusaSQxa6x28bYO3j-w3hc61sRmNUw2Qv";
+
+      const data = {
+        username: "Inscrições PMES 2025",
+        embeds: [{
+          title: "📝 Nova Inscrição Recebida",
+          color: 3447003,
+          fields: [
+            { name: "👤 Nome", value: form.nome.value, inline: false },
+            { name: "🪪 CPF", value: form.cpf.value, inline: false },
+            { name: "📧 Email", value: form.email.value, inline: false },
+            { name: "📱 Telefone", value: form.telefone.value, inline: false },
+            { name: "🎂 Data de Nascimento", value: form.dataNasc.value, inline: false },
+            { name: "⚧ Sexo", value: form.sexo.value, inline: false },
+            { name: "🏙️ Cidade", value: form.cidade.value, inline: false },
+            { name: "🎓 Escolaridade", value: form.escolaridade.value, inline: false }
+          ],
+          footer: { text: "Polícia Militar do Estado do Espírito Santo - PMES 2025" }
+        }]
+      };
+
+      msg.innerText = "Enviando inscrição...";
+
+      try {
+        const response = await fetch(webhookURL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+
+        if (response.ok) {
+          msg.style.color = "#00ff88";
+          msg.innerText = "✅ Inscrição enviada com sucesso!";
+          form.reset();
+        } else {
+          msg.style.color = "#ff5555";
+          msg.innerText = "❌ Erro ao enviar inscrição.";
+        }
+      } catch (error) {
+        msg.style.color = "#ff5555";
+        msg.innerText = "❌ Falha na conexão. Tente novamente.";
+      }
+    });
+  </script>
+</body>
+</html>
